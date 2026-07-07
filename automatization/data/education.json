@@ -1,0 +1,36 @@
+{
+  "education": {
+    "_type": "snippet_list",
+    "_snippet": "education_entry.snippet.tex",
+    "items": [
+      {
+        "degree": "Master of Science in Computer Science Candidate (Expected Graduation: 2027)",
+        "institution_link": "https://posgrado.unsa.edu.pe/escuela/maestria-en-ciencias-de-la-computacion/",
+        "institution_acronym": "UNSA",
+        "institution_name": "Universidad Nacional de San Agustín",
+        "location": "Arequipa, Perú",
+        "begin_date": "OCTOBER 2025",
+        "end_date": "PRESENT",
+        "description": {
+          "_type": "raw",
+          "_prompt": "",
+          "value": "Focused in Maching Learning"
+        }
+      },
+      {
+        "degree": "Bachelor of Science in Computer Science",
+        "institution_link": "https://dc.ucsp.edu.pe/pregrado/ciencia-computacion/#descripci-n",
+        "institution_acronym": "UCSP",
+        "institution_name": "Universidad Católica San Pablo",
+        "location": "Arequipa, Perú",
+        "begin_date": "MARCH 2018",
+        "end_date": "DECEMBER 2023",
+        "description": {
+          "_type": "raw",
+          "_prompt": "",
+          "value": "Focused on Software Engineering and Artificial Intelligence."
+        }
+      }
+    ]
+  }
+}

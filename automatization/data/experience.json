@@ -1,0 +1,80 @@
+{
+    "experience": {
+        "_type": "snippet_list",
+        "_snippet": "experience_entry.snippet.tex",
+        "items": [
+            {
+                "position": {
+                    "_type": "raw",
+                    "_prompt": "",
+                    "value": "Full-Stack Software Engineer"
+                },
+                "company_name": "CERV",
+                "company_link": "https://cerv.com.pe/es/",
+                "location": "AREQUIPA, PERÚ",
+                "begin_date": "JANUARY 2026",
+                "end_date": "JULY 2026",
+                "bullet_point_list": {
+                    "_type": "inline_list",
+                    "_prompt": "",
+                    "template": "\\item {value}",
+                    "values": [
+                        "Implemented high-priority notifications using Android Full-Screen Intent and iOS Critical Alerts to ensure emergency messages bypassed device restrictions and reached users immediately and helped reduce exposure to hazardous environmental conditions.",
+                        "Architected and implemented a Flutter monorepo workspace using Melos to support a multi-tenant SaaS platform with four mobile applications sharing a common codebase.",
+                        "Successfully published multiple applications to both the Apple App Store and Google Play Store.",
+                        "Built a serverless document processing pipeline using FastAPI, Docker, and AWS Lambda for automated handwritten document digitization.",
+                        "Reduced document processing time from manual operations to approximately six seconds per document."
+                    ]
+                }
+            },
+            {
+                "position": {
+                    "_type": "raw",
+                    "_prompt": "",
+                    "value": "Full-Stack Software Engineer"
+                },
+                "company_name": "Navia",
+                "company_link": "https://navia.com.pe/es",
+                "location": "AREQUIPA, PERÚ",
+                "begin_date": "JULY 2025",
+                "end_date": "JANUARY 2026",
+                "bullet_point_list": {
+                    "_type": "inline_list",
+                    "_prompt": "",
+                    "template": "\\item {value}",
+                    "values": [
+                        "Contributed to the development of a cross-platform CRM/ERP platform for real estate companies, supporting customer management, collections, project tracking, and operational workflows.",
+                        "Developed features for Flutter applications targeting mobile, web, and desktop platforms using a shared codebase.",
+                        "Introduced Mason code generation templates to automate boilerplate creation for new features within a Hexagonal Architecture codebase.",
+                        "Reduced repetitive development effort by standardizing feature scaffolding through Mason, improving developer productivity and consistency across the project.",
+                        "Supported backend development efforts by implementing new features and collaborating on existing services built with FastAPI and PostgreSQL."
+                    ]
+                }
+            },
+            {
+                "position": {
+                    "_type": "raw",
+                    "_prompt": "",
+                    "value": "Mobile engineer"
+                },
+                "company_name": "Innova Solutions",
+                "company_link": "https://www.linkedin.com/company/ruppter/",
+                "location": "REMOTE",
+                "begin_date": "JANUARY 202",
+                "end_date": "JUNE 2025",
+                "bullet_point_list": {
+                    "_type": "inline_list",
+                    "_prompt": "",
+                    "template": "\\item {value}",
+                    "values": [
+                        "Developed and maintained a cross-platform ERP mobile application using Flutter and BLoC architecture for both iOS and Android platforms.",
+                        "Built and integrated modules for customer management, order management, product catalog, collections, visit planning, dashboards, geolocation, and telemetry within a unified mobile platform.",
+                        "Consolidated multiple web and mobile tools into a single ERP application, streamlining field operations for B2B and B2C sales representatives.",
+                        "Implemented telemetry and geolocation features to collect field activity data and support route optimization initiatives.",
+                        "Participated in requirement gathering sessions and field testing activities, translating business needs into technical solutions and improving user adoption."
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,34 @@
+{
+    "writing": {
+        "_type": "snippet_list",
+        "_snippet": "writing_entry.snippet.tex",
+        "items": [
+            {
+                "writing": "Educational Post",
+                "codebase_link": "https://github.com/aleax888/flutter_state_managment",
+                "title": "Comparative analysis of state management techniques in Flutter: Provider, Riverpod, Bloc, and GetX",
+                "post_list": {
+                    "_type": "joined_template_list",
+                    "template": "\\href{<< post_link >>}{<< platform_name >>}",
+                    "separator": " • ",
+                    "items": [
+                        {
+                            "post_link": "https://medium.com/@aleax888/an\\%C3\\%A1lisis-comparativo-de-t\\%C3\\%A9cnicas-para-la-gesti\\%C3\\%B3n-de-estado-en-flutter-provider-riverpod-bloc-y-35c48f9b9223",
+                            "platform_name": "Medium"
+                        },
+                        {
+                            "post_link": "https://dev.to/aleax888/analisis-comparativo-de-tecnicas-para-la-gestion-de-estado-en-flutter-provider-riverpod-bloc-32mj",
+                            "platform_name": "Dev.to"
+                        }
+                    ]
+                },
+                "date": "AUGUST 2025",
+                "description": {
+                    "_type": "raw",
+                    "_prompt": "",
+                    "value": "Practical and theoretical comparison of state management approaches in Flutter, analyzing their advantages, limitations, and real-world use cases."
+                }
+            }
+        ]
+    }
+}
