@@ -1,5 +1,5 @@
 {
-  "skills": {
+  "skill_list": {
     "_type": "snippet_list",
     "_snippet": "skill_entry.snippet.tex",
     "items": [
@@ -9,7 +9,7 @@
           "_type": "joined_list",
           "separator": " • ",
           "values": [
-            "Flutter (BLoC, Firebase integration, Melos, Mason, SQLite)"
+            "Flutter (BLoC, Dio, SQLite, Firebase integration, Melos, Mason)"
           ]
         }
       },
@@ -19,7 +19,12 @@
           "_type": "joined_list",
           "separator": " • ",
           "values": [
-            "Django, FastAPI, Firebase, AWS, PostgreSQL, SQLServer"
+            "Django",
+            "FastAPI",
+            "Firebase",
+            "AWS",
+            "PostgreSQL",
+            "SQLServer"
           ]
         }
       },
@@ -29,7 +34,10 @@
           "_type": "joined_list",
           "separator": " • ",
           "values": [
-            "Bash, Postman, Agentic AI, Git/Github"
+            "Bash",
+            "Postman",
+            "Agentic AI",
+            "Git/Github"
           ]
         }
       }

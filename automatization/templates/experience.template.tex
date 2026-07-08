@@ -8,5 +8,8 @@
 %	CONTENT
 %-------------------------------------------------------------------------------
 \begin{cventries}
-<< experience >>
+<# for experience in experience_list #>
+    %-------------------------------------------------------------------------------
+    << experience | indent(4) >>
+<# endfor #>
 \end{cventries}

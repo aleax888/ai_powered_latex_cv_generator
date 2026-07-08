@@ -8,5 +8,8 @@
 %	CONTENT
 %-------------------------------------------------------------------------------
 \begin{cventries}
-<< education >>
+<# for education in education_list #>
+    %-------------------------------------------------------------------------------
+    << education | indent(4) >>
+<# endfor #>
 \end{cventries}

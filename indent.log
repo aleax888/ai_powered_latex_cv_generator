@@ -1,7 +1,7 @@
 INFO:  latexindent.pl version 4.0.1, 2026-05-04, a script to indent .tex files
        latexindent.pl lives here: C:/dev/LaTex/MikTex/scripts/latexindent/
-       Wed Jun 24 20:29:28 2026
-       Filename: c:/Users/aleax/Desktop/Curriculum_Vitae__Awesome_CV_/sections/__latexindent_temp_education.tex
+       Mon Jul  6 22:39:34 2026
+       Filename: c:/Users/aleax/Desktop/Curriculum_Vitae__Awesome_CV_/sections/__latexindent_temp_experience.tex
 INFO:  Processing switches:
        -y|--yaml: YAML settings specified via command line
        -c|--cruft: cruft directory

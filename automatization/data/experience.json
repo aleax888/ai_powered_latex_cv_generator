@@ -1,19 +1,27 @@
 {
-    "experience": {
+    "experience_list": {
         "_type": "snippet_list",
         "_snippet": "experience_entry.snippet.tex",
         "items": [
             {
-                "position": {
-                    "_type": "raw",
-                    "_prompt": "",
-                    "value": "Full-Stack Software Engineer"
-                },
+                "position": "Full-Stack Software Engineer",
                 "company_name": "CERV",
                 "company_link": "https://cerv.com.pe/es/",
                 "location": "AREQUIPA, PERÚ",
                 "begin_date": "JANUARY 2026",
                 "end_date": "JULY 2026",
+                "tech_stack": {
+                    "_type": "joined_list",
+                    "separator": " • ",
+                    "values": [
+                        "Flutter (BLoC, Dio)",
+                        "Firebase (FCM, RTDB)",
+                        "FastAPI",
+                        "SQL Server",
+                        "AWS (Lambda, S3)",
+                        "Docker"
+                    ]
+                },
                 "bullet_point_list": {
                     "_type": "inline_list",
                     "_prompt": "",
@@ -28,16 +36,22 @@
                 }
             },
             {
-                "position": {
-                    "_type": "raw",
-                    "_prompt": "",
-                    "value": "Full-Stack Software Engineer"
-                },
+                "position": "Full-Stack Software Engineer",
                 "company_name": "Navia",
                 "company_link": "https://navia.com.pe/es",
                 "location": "AREQUIPA, PERÚ",
                 "begin_date": "JULY 2025",
                 "end_date": "JANUARY 2026",
+                "tech_stack": {
+                    "_type": "joined_list",
+                    "separator": " • ",
+                    "values": [
+                        "Flutter (BLoC, Mason)",
+                        "FastAPI",
+                        "PostgreSQL",
+                        "Docker"
+                    ]
+                },
                 "bullet_point_list": {
                     "_type": "inline_list",
                     "_prompt": "",
@@ -52,16 +66,21 @@
                 }
             },
             {
-                "position": {
-                    "_type": "raw",
-                    "_prompt": "",
-                    "value": "Mobile engineer"
-                },
+                "position": "Mobile engineer",
                 "company_name": "Innova Solutions",
                 "company_link": "https://www.linkedin.com/company/ruppter/",
                 "location": "REMOTE",
-                "begin_date": "JANUARY 202",
+                "begin_date": "JANUARY 2024",
                 "end_date": "JUNE 2025",
+                "tech_stack": {
+                    "_type": "joined_list",
+                    "separator": " • ",
+                    "values": [
+                        "Flutter (BLoC)",
+                        "Firebase (FCM)",
+                        "PostgreSQL"
+                    ]
+                },
                 "bullet_point_list": {
                     "_type": "inline_list",
                     "_prompt": "",

@@ -13,8 +13,18 @@ class Jinja2Service:
         if cls._env is None or cls._env.loader.searchpath[0] != str(template_dir):
             cls._env = Environment(
                 loader=FileSystemLoader(template_dir),
+                # Variables
                 variable_start_string="<<",
                 variable_end_string=">>",
+                # Bloques
+                block_start_string="<#",
+                block_end_string="#>",
+                # Comentarios
+                comment_start_string="<##",
+                comment_end_string="##>",
+                # Control de whitespace
+                # trim_blocks=True,
+                # lstrip_blocks=True,
             )
         return cls._env
 

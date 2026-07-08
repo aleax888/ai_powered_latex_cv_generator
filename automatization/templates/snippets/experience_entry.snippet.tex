@@ -9,7 +9,11 @@
 {<< begin_date >> • << end_date >>}
 % Description of tasks/responsibilities/contributions
 {
-\begin{cvitems} % \item {point} for each point
-<< bullet_point_list >>
-\end{cvitems}
+    << tech_stack >>
+    \vspace{0.5cm}
+    \begin{cvitems} % \item {point} for each point
+    <#- for bullet_point in bullet_point_list #>
+        \item {<< bullet_point >>}
+    <#- endfor #>
+    \end{cvitems}
 }

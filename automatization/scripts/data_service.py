@@ -1,5 +1,5 @@
 from pathlib import Path
-from typing import Any
+from typing import Any, List
 import json
 
 from jinja2 import Environment
@@ -46,20 +46,12 @@ class DataService:
 
     @staticmethod
     def _resolve_raw(field: dict, _: Path) -> str:
-        if "_prompt" in field:
-            return AIService.optimize(field["_prompt"], field["value"])
         return field["value"]
 
     @staticmethod
-    def _resolve_inline_list(field: dict, _: Path) -> str:
+    def _resolve_inline_list(field: dict, _: Path) -> List[str]:
         """Aplica un patrón de formato a cada item de la lista."""
-        template = field["template"]  # ej: "\\item {value}"
-        if "_prompt" in field:
-            return "\n".join(
-                template.format(value=AIService.optimize(field["_prompt"], v))
-                for v in field["values"]
-            )
-        return "\n".join(template.format(value=v) for v in field["values"])
+        return field["values"]
 
     @staticmethod
     def _resolve_joined_list(field: dict, _: Path) -> str:
@@ -76,7 +68,7 @@ class DataService:
         )
 
     @staticmethod
-    def _resolve_snippet_list(field: dict, template_dir: Path) -> str:
+    def _resolve_snippet_list(field: dict, template_dir: Path) -> List[str]:
         """Renderiza cada item con su snippet y concatena los resultados."""
         snippets_dir = template_dir / SNIPPETS_DIR
         rendered = []
@@ -90,4 +82,4 @@ class DataService:
                 Jinja2Service.render(snippets_dir, field["_snippet"], variables)
             )
 
-        return "\n".join(rendered)
+        return rendered

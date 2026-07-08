@@ -9,16 +9,17 @@ BASE_DIR = Path(os.path.dirname(os.path.abspath(__file__)))
 
 SECTIONS = [
     "personal_info",
-    # "summary",
-    # "experience",
-    # "skills",
-    # "education",
-    # "writing",
+    "summary",
+    "experience",
+    "skills",
+    "education",
+    "writing",
 ]
 
 TEMPLATE_DIR = BASE_DIR / "templates"
 DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = BASE_DIR / "output"
+# OUTPUT_DIR = BASE_DIR / "output"
+OUTPUT_DIR = BASE_DIR / "../sections"
 
 
 def process_section(section: str) -> Path:

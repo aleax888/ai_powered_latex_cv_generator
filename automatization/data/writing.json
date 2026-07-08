@@ -1,5 +1,5 @@
 {
-    "writing": {
+    "writing_list": {
         "_type": "snippet_list",
         "_snippet": "writing_entry.snippet.tex",
         "items": [
@@ -23,11 +23,7 @@
                     ]
                 },
                 "date": "AUGUST 2025",
-                "description": {
-                    "_type": "raw",
-                    "_prompt": "",
-                    "value": "Practical and theoretical comparison of state management approaches in Flutter, analyzing their advantages, limitations, and real-world use cases."
-                }
+                "description": "Practical and theoretical comparison of state management approaches in Flutter, analyzing their advantages, limitations, and real-world use cases."
             }
         ]
     }
