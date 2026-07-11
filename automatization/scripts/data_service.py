@@ -25,8 +25,6 @@ class DataService:
     @staticmethod
     def _resolve(field: Any, template_dir: Path) -> Any:
         """Despacha la resolución según el _type del campo."""
-        if not isinstance(field, dict) or "_type" not in field:
-            return field  # valor primitivo, se pasa tal cual
 
         handlers = {
             "raw": DataService._resolve_raw,
@@ -35,32 +33,33 @@ class DataService:
             "hyperlink": DataService._resolve_hyperlink,
             "inline_list": DataService._resolve_inline_list,
             "joined_list": DataService._resolve_joined_list,
-            "joined_template_list": DataService._resolve_joined_template_list,
             "snippet_list": DataService._resolve_snippet_list,
         }
 
-        handler = handlers.get(field["_type"])
-        if handler is None:
-            raise ValueError(f"Tipo desconocido: '{field['_type']}'")
+        handler = (
+            handlers.get(field.get("_type"), DataService._resolve_raw)
+            if isinstance(field, dict)
+            else DataService._resolve_raw
+        )
 
         return handler(field, template_dir)
 
     # --- Handlers por tipo ---
 
     @staticmethod
-    def _resolve_raw(field: dict, _: Path) -> str:
-        return field["value"]
+    def _resolve_raw(field: any, _: Path) -> str:
+        return field
 
     @staticmethod
     def _resolve_time_range(field: dict, _: Path) -> str:
         """Formatea un rango de fechas con un patrón opcional."""
-        template = " - " if "template" not in field else field["template"]
+        template = field.get("template", " - ")
         return (
             DateFormatter.month_year(field["begin"])
             + template
             + (DateFormatter.month_year(field["end"]) if field["end"] else "Present")
         )
-    
+
     @staticmethod
     def _resolve_date(field: dict, _: Path) -> str:
         """Formatea una fecha."""
@@ -74,21 +73,21 @@ class DataService:
     @staticmethod
     def _resolve_inline_list(field: dict, _: Path) -> List[str]:
         """Aplica un patrón de formato a cada item de la lista."""
-        return field["values"]
+        template = field.get("template", "\\item {value}")
+        values = field.get("values", [])
+        return [template.format(value=value) for value in values]
 
     @staticmethod
     def _resolve_joined_list(field: dict, _: Path) -> str:
         """Une una lista de valores con un separador configurable."""
-        return field["separator"].join(field["values"])
-
-    @staticmethod
-    def _resolve_joined_template_list(field: dict, _: Path) -> str:
-        """Renderiza cada item con un patrón Jinja2 simple y une con separador."""
-        env = Environment(variable_start_string="<<", variable_end_string=">>")
-        template = env.from_string(field["template"])
-        return field["separator"].join(
-            template.render(**item) for item in field["items"]
+        resolve = field.get("resolve", False)
+        separator = field.get("separator", " • ")
+        values = (
+            [DataService._resolve(v, _) for v in field.get("values", [])]
+            if resolve
+            else field.get("values", [])
         )
+        return separator.join(values)
 
     @staticmethod
     def _resolve_snippet_list(field: dict, template_dir: Path) -> List[str]:

@@ -7,7 +7,6 @@
         "category_name": "Mobile",
         "skill_name_list": {
           "_type": "joined_list",
-          "separator": " • ",
           "values": [
             "Flutter (BLoC, Dio, SQLite, Firebase integration, Melos, Mason)"
           ]
@@ -17,7 +16,6 @@
         "category_name": "Backend",
         "skill_name_list": {
           "_type": "joined_list",
-          "separator": " • ",
           "values": [
             "Django",
             "FastAPI",
@@ -32,7 +30,6 @@
         "category_name": "Tools",
         "skill_name_list": {
           "_type": "joined_list",
-          "separator": " • ",
           "values": [
             "Bash",
             "Postman",

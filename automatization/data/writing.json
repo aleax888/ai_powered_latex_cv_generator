@@ -11,17 +11,18 @@
                     "text": "Comparative analysis of state management techniques in Flutter"
                 },
                 "post_list": {
-                    "_type": "joined_template_list",
-                    "template": "\\href{<< post_link >>}{<< platform_name >>}",
-                    "separator": " • ",
-                    "items": [
+                    "_type": "joined_list",
+                    "resolve": true,
+                    "values": [
                         {
-                            "post_link": "https://medium.com/@aleax888/an\\%C3\\%A1lisis-comparativo-de-t\\%C3\\%A9cnicas-para-la-gesti\\%C3\\%B3n-de-estado-en-flutter-provider-riverpod-bloc-y-35c48f9b9223",
-                            "platform_name": "Medium"
+                            "_type": "hyperlink",
+                            "url": "https://medium.com/@aleax888/an\\%C3\\%A1lisis-comparativo-de-t\\%C3\\%A9cnicas-para-la-gesti\\%C3\\%B3n-de-estado-en-flutter-provider-riverpod-bloc-y-35c48f9b9223",
+                            "text": "Medium"
                         },
                         {
-                            "post_link": "https://dev.to/aleax888/analisis-comparativo-de-tecnicas-para-la-gestion-de-estado-en-flutter-provider-riverpod-bloc-32mj",
-                            "platform_name": "Dev.to"
+                            "_type": "hyperlink",
+                            "url": "https://dev.to/aleax888/analisis-comparativo-de-tecnicas-para-la-gestion-de-estado-en-flutter-provider-riverpod-bloc-32mj",
+                            "text": "Dev.to"
                         }
                     ]
                 },
