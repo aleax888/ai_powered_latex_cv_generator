@@ -31,6 +31,7 @@ class DataService:
         handlers = {
             "raw": DataService._resolve_raw,
             "time_range": DataService._resolve_time_range,
+            "date": DataService._resolve_date,
             "hyperlink": DataService._resolve_hyperlink,
             "inline_list": DataService._resolve_inline_list,
             "joined_list": DataService._resolve_joined_list,
@@ -59,6 +60,11 @@ class DataService:
             + template
             + (DateFormatter.month_year(field["end"]) if field["end"] else "Present")
         )
+    
+    @staticmethod
+    def _resolve_date(field: dict, _: Path) -> str:
+        """Formatea una fecha."""
+        return DateFormatter.long_date(field["date"])
 
     @staticmethod
     def _resolve_hyperlink(field: dict, _: Path) -> str:
