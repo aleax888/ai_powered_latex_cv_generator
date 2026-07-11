@@ -22,9 +22,6 @@ class Jinja2Service:
                 # Comentarios
                 comment_start_string="<##",
                 comment_end_string="##>",
-                # Control de whitespace
-                # trim_blocks=True,
-                # lstrip_blocks=True,
             )
         return cls._env
 

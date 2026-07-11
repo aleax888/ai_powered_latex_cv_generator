@@ -3,7 +3,7 @@ from typing import Any, List
 import json
 
 from jinja2 import Environment
-from scripts.ai_service import AIService
+from scripts.date_formatter import DateFormatter
 from scripts.jinja2_service import Jinja2Service
 
 # Directorio de snippets relativo al directorio de templates
@@ -30,6 +30,8 @@ class DataService:
 
         handlers = {
             "raw": DataService._resolve_raw,
+            "time_range": DataService._resolve_time_range,
+            "hyperlink": DataService._resolve_hyperlink,
             "inline_list": DataService._resolve_inline_list,
             "joined_list": DataService._resolve_joined_list,
             "joined_template_list": DataService._resolve_joined_template_list,
@@ -47,6 +49,21 @@ class DataService:
     @staticmethod
     def _resolve_raw(field: dict, _: Path) -> str:
         return field["value"]
+
+    @staticmethod
+    def _resolve_time_range(field: dict, _: Path) -> str:
+        """Formatea un rango de fechas con un patrón opcional."""
+        template = " - " if "template" not in field else field["template"]
+        return (
+            DateFormatter.month_year(field["begin"])
+            + template
+            + (DateFormatter.month_year(field["end"]) if field["end"] else "Present")
+        )
+
+    @staticmethod
+    def _resolve_hyperlink(field: dict, _: Path) -> str:
+        """Crea un enlace en LaTeX con el texto y la URL proporcionados."""
+        return f"\\href{{{field['url']}}}{{{field['text']}}}"
 
     @staticmethod
     def _resolve_inline_list(field: dict, _: Path) -> List[str]:

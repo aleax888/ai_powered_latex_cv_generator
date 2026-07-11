@@ -5,11 +5,17 @@
         "items": [
             {
                 "position": "Full-Stack Software Engineer",
-                "company_name": "CERV",
-                "company_link": "https://cerv.com.pe/es/",
+                "company": {
+                    "_type": "hyperlink",
+                    "url": "https://cerv.com.pe/es/",
+                    "text": "Cerv"
+                },
                 "location": "AREQUIPA, PERÚ",
-                "begin_date": "JANUARY 2026",
-                "end_date": "JULY 2026",
+                "time_range": {
+                    "_type": "time_range",
+                    "begin": "2026-01-15",
+                    "end": "2026-07-15"
+                },
                 "tech_stack": {
                     "_type": "joined_list",
                     "separator": " • ",
@@ -37,11 +43,17 @@
             },
             {
                 "position": "Full-Stack Software Engineer",
-                "company_name": "Navia",
-                "company_link": "https://navia.com.pe/es",
+                "company": {
+                    "_type": "hyperlink",
+                    "url": "https://navia.com.pe/es",
+                    "text": "Navia"
+                },
                 "location": "AREQUIPA, PERÚ",
-                "begin_date": "JULY 2025",
-                "end_date": "JANUARY 2026",
+                "time_range": {
+                    "_type": "time_range",
+                    "begin": "2025-06-21",
+                    "end": "2026-01-14"
+                },
                 "tech_stack": {
                     "_type": "joined_list",
                     "separator": " • ",
@@ -67,11 +79,17 @@
             },
             {
                 "position": "Mobile engineer",
-                "company_name": "Innova Solutions",
-                "company_link": "https://www.linkedin.com/company/ruppter/",
+                "company": {
+                    "_type": "hyperlink",
+                    "url": "https://www.linkedin.com/company/ruppter/",
+                    "text": "Innova Solutions"
+                },
                 "location": "REMOTE",
-                "begin_date": "JANUARY 2024",
-                "end_date": "JUNE 2025",
+                "time_range": {
+                    "_type": "time_range",
+                    "begin": "2024-01-15",
+                    "end": "2025-06-15"
+                },
                 "tech_stack": {
                     "_type": "joined_list",
                     "separator": " • ",
