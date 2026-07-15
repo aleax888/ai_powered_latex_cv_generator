@@ -1,0 +1,43 @@
+{
+  "skill_list": {
+    "_type": "snippet_list",
+    "_snippet": "skill_entry.snippet.tex",
+    "items": [
+      {
+        "category_name": "Mobile",
+        "skill_name_list": {
+          "_type": "joined_list",
+          "values": [
+            "Flutter (BLoC, Dio, SQLite, Firebase integration, Melos, Mason)"
+          ]
+        }
+      },
+      {
+        "category_name": "Backend",
+        "skill_name_list": {
+          "_type": "joined_list",
+          "values": [
+            "Django",
+            "FastAPI",
+            "Firebase",
+            "AWS",
+            "PostgreSQL",
+            "SQLServer"
+          ]
+        }
+      },
+      {
+        "category_name": "Tools",
+        "skill_name_list": {
+          "_type": "joined_list",
+          "values": [
+            "Bash",
+            "Postman",
+            "Agentic AI",
+            "Git/Github"
+          ]
+        }
+      }
+    ]
+  }
+}

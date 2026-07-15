@@ -1,8 +1,6 @@
 from ollama import Client
 
-# Modelo a usar en Ollama — cambiar según lo disponible localmente
-OLLAMA_MODEL = "gemma4"
-OLLAMA_HOST = "http://localhost:11434"
+from config import config
 
 
 class AIService:
@@ -13,13 +11,13 @@ class AIService:
     @classmethod
     def _get_client(cls) -> Client:
         if cls._client is None:
-            cls._client = Client(host=OLLAMA_HOST)
+            cls._client = Client(host=config.ollama_host)
         return cls._client
 
     @classmethod
     def optimize(cls, prompt: str) -> str:
         response = cls._get_client().chat(
-            model=OLLAMA_MODEL,
+            model=config.ollama_model,
             messages=[
                 {
                     "role": "system",

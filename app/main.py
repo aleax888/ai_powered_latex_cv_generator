@@ -1,18 +1,10 @@
-import json
 import time
+
 from pathlib import Path
 
-from services.ai_service import AIService
+from config import config
 from services.data_service import DataService
 from services.jinja2_service import Jinja2Service
-
-APP_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = APP_DIR.parent
-
-TEMPLATE_DIR = PROJECT_DIR / "templates"
-PROMPT_DIR = PROJECT_DIR / "prompts"
-DATA_DIR = PROJECT_DIR / "data"
-OUTPUT_DIR = PROJECT_DIR / "latex/sections"
 
 SECTIONS = [
     "personal_info",
@@ -26,19 +18,19 @@ SECTIONS = [
 
 def process_section(section: str) -> Path:
     data = DataService.load(
-        DATA_DIR / f"{section}.json",
-        TEMPLATE_DIR,
+        config.data_dir / f"{section}.json",
+        config.template_dir,
     )
 
     Jinja2Service.render_and_save(
-        template_dir=TEMPLATE_DIR,
+        template_dir=config.template_dir,
         template_file=f"{section}.template.tex",
         variables=data,
-        output_dir=OUTPUT_DIR,
+        output_dir=config.output_dir,
         output_file=f"{section}.tex",
     )
 
-    return (OUTPUT_DIR / f"{section}.tex").resolve()
+    return (config.output_dir / f"{section}.tex").resolve()
 
 
 if __name__ == "__main__":

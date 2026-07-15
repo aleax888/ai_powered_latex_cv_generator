@@ -3,17 +3,10 @@ import json
 from pathlib import Path
 from typing import Any, List
 
+from config import config
 from format.date_formatter import DateFormatter
 from services.ai_service import AIService
 from services.jinja2_service import Jinja2Service
-
-# Directorio de snippets relativo al directorio de templates
-APP_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = APP_DIR.parent.parent
-
-TEMPLATE_DIR = PROJECT_DIR / "templates"
-PROMPT_DIR = PROJECT_DIR / "prompts"
-SNIPPETS_DIR = "snippets"
 
 
 class DataService:
@@ -34,10 +27,10 @@ class DataService:
 
         prompt_name = field.get("_prompt") if isinstance(field, dict) else None
         if prompt_name:
-            job_offer = Path(PROMPT_DIR / "job_offer.txt").read_text(encoding="utf-8")
+            job_offer = Path(config.prompt_dir / "job_offer.txt").read_text(encoding="utf-8")
 
             prompt = Jinja2Service.render(
-                template_dir=PROMPT_DIR,
+                template_dir=config.prompt_dir,
                 template_file=f"{prompt_name}.prompt.md",
                 variables={"data": json.dumps(field), "job_offer": job_offer},
             )
@@ -111,7 +104,6 @@ class DataService:
     @staticmethod
     def _resolve_snippet_list(field: dict, template_dir: Path) -> List[str]:
         """Renderiza cada item con su snippet y concatena los resultados."""
-        snippets_dir = template_dir / SNIPPETS_DIR
         rendered = []
 
         for item in field["items"]:
@@ -120,7 +112,7 @@ class DataService:
                 k: DataService._resolve(v, template_dir) for k, v in item.items()
             }
             rendered.append(
-                Jinja2Service.render(snippets_dir, field["_snippet"], variables)
+                Jinja2Service.render(config.snippets_dir, field["_snippet"], variables)
             )
 
         return rendered
