@@ -1,0 +1,20 @@
+{
+  "skill_list": {
+    "_type": "snippet_list",
+    "_snippet": "skill_entry.snippet.tex",
+    "items": [
+      {
+        "category_name": "AWESOME CATEGORY",
+        "skill_name_list": {
+          "_type": "joined_list",
+          "values": [
+            "Python",
+            "Jinja2",
+            "Ollama",
+            "Latex"
+          ]
+        }
+      }
+    ]
+  }
+}

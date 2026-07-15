@@ -1,0 +1,40 @@
+{
+    "experience_list": {
+        "_type": "snippet_list",
+        "_snippet": "experience_entry.snippet.tex",
+        "items": [
+            {
+                "position": "AWESOME POSITION",
+                "company": {
+                    "_type": "hyperlink",
+                    "url": "https://cerv.com.pe/es/",
+                    "text": "AWESOME COMPANY"
+                },
+                "location": "AWESOME CITY, COUNTRY",
+                "time_range": {
+                    "_type": "time_range",
+                    "begin": "2023-07-07",
+                    "end": "2023-07-07"
+                },
+                "tech_stack": {
+                    "_type": "joined_list",
+                    "values": [
+                        "Python",
+                        "Jinja2",
+                        "Ollama",
+                        "Latex"
+                    ]
+                },
+                "bullet_point_list": {
+                    "_type": "inline_list",
+                    "_prompt": "experience",
+                    "values": [
+                        "AWESOME RESPONSIBILITIES.",
+                        "AWESOME CONTRIBUTIONS.",
+                        "AWESOME ACHIEVEMENTS."
+                    ]
+                }
+            }
+        ]
+    }
+}

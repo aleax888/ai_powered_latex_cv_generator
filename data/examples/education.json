@@ -1,0 +1,23 @@
+{
+  "education_list": {
+    "_type": "snippet_list",
+    "_snippet": "education_entry.snippet.tex",
+    "items": [
+      {
+        "degree": "AWESOME DEGREE",
+        "institution": {
+          "_type": "hyperlink",
+          "url": "https://example.com",
+          "text": "AWESOME UNIVERSITY"
+        },
+        "location": "AWESOME CITY, COUNTRY",
+        "time_range": {
+          "_type": "time_range",
+          "begin": "2023-07-07",
+          "end": null
+        },
+        "description": "Focused in local LLMs"
+      }
+    ]
+  }
+}
