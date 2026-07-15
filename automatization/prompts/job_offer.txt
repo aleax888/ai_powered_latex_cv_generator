@@ -1,0 +1,13 @@
+Exciting opportunities alert at HireQ Talent! 
+
+We are looking for 2 x Senior Software Engineers to join an innovative Health Tech company that is transforming healthcare and accelerating clinical research worldwide. These fully remote roles are based in the UK and offer a competitive salary of up to £100,000 + Fantastic Benefits. 
+
+Key details of the role include:  
+- 💻 Proficiency in Python and FastAPI (ideally)  
+- ☁️ Experience with Azure Cloud  
+- 🐳 Familiarity with Docker and Microservices  
+- 🗄️ Knowledge of PostgreSQL  
+- 🏠 Fully remote position  
+- 💰 Salary up to £100,000 plus benefits  
+
+Working for this business you will be instrumental in designing and delivering high-impact backend services, collaborating with talented Product, QA, DevOps, and Engineering teams within a fast-growing international business. 

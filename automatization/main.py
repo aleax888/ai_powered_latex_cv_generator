@@ -1,37 +1,50 @@
+import ast
+import json
 import os
 import time
 from pathlib import Path
 
+from scripts.ai_service import AIService
 from scripts.data_service import DataService
 from scripts.jinja2_service import Jinja2Service
 
 BASE_DIR = Path(os.path.dirname(os.path.abspath(__file__)))
 
 SECTIONS = [
-    "personal_info",
+    # "personal_info",
     "summary",
     "experience",
-    "skills",
-    "education",
-    "writing",
+    # "skills",
+    # "education",
+    # "writing",
 ]
 
 TEMPLATE_DIR = BASE_DIR / "templates"
+PROMPT_DIR = BASE_DIR / "prompts"
 DATA_DIR = BASE_DIR / "data"
-# OUTPUT_DIR = BASE_DIR / "output"
 OUTPUT_DIR = BASE_DIR / "../sections"
 
 
 def process_section(section: str) -> Path:
-    variables = DataService.load(
+    raw_data = DataService.load(
         DATA_DIR / f"{section}.json",
         TEMPLATE_DIR,
     )
 
+    job_offer = Path(PROMPT_DIR / "job_offer.txt").read_text(encoding="utf-8")
+
+    prompt = Jinja2Service.render(
+        template_dir=PROMPT_DIR,
+        template_file=f"{section}.prompt.md",
+        variables={"data": raw_data, "job_offer": job_offer},
+    )
+
+    data = AIService.optimize(prompt)
+
     Jinja2Service.render_and_save(
         template_dir=TEMPLATE_DIR,
         template_file=f"{section}.template.tex",
-        variables=variables,
+        variables=ast.literal_eval(data),
         output_dir=OUTPUT_DIR,
         output_file=f"{section}.tex",
     )

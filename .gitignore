@@ -1,0 +1,9 @@
+venv/
+cv.aux
+cv.log
+cv.out
+cv.pdf
+cv.synctex.gz
+indent.log
+profile.png
+automatization/data/
