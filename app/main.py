@@ -1,14 +1,18 @@
-import ast
 import json
-import os
 import time
 from pathlib import Path
 
-from scripts.ai_service import AIService
-from scripts.data_service import DataService
-from scripts.jinja2_service import Jinja2Service
+from services.ai_service import AIService
+from services.data_service import DataService
+from services.jinja2_service import Jinja2Service
 
-BASE_DIR = Path(os.path.dirname(os.path.abspath(__file__)))
+APP_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = APP_DIR.parent
+
+TEMPLATE_DIR = PROJECT_DIR / "templates"
+PROMPT_DIR = PROJECT_DIR / "prompts"
+DATA_DIR = PROJECT_DIR / "data"
+OUTPUT_DIR = PROJECT_DIR / "latex/sections"
 
 SECTIONS = [
     # "personal_info",
@@ -18,11 +22,6 @@ SECTIONS = [
     # "education",
     # "writing",
 ]
-
-TEMPLATE_DIR = BASE_DIR / "templates"
-PROMPT_DIR = BASE_DIR / "prompts"
-DATA_DIR = BASE_DIR / "data"
-OUTPUT_DIR = BASE_DIR / "../sections"
 
 
 def process_section(section: str) -> Path:
@@ -36,7 +35,7 @@ def process_section(section: str) -> Path:
     prompt = Jinja2Service.render(
         template_dir=PROMPT_DIR,
         template_file=f"{section}.prompt.md",
-        variables={"data": raw_data, "job_offer": job_offer},
+        variables={"data": json.dumps(raw_data), "job_offer": job_offer},
     )
 
     data = AIService.optimize(prompt)
@@ -44,7 +43,7 @@ def process_section(section: str) -> Path:
     Jinja2Service.render_and_save(
         template_dir=TEMPLATE_DIR,
         template_file=f"{section}.template.tex",
-        variables=ast.literal_eval(data),
+        variables=json.loads(data),
         output_dir=OUTPUT_DIR,
         output_file=f"{section}.tex",
     )

@@ -1,10 +1,10 @@
-from pathlib import Path
-from typing import Any, List
 import json
 
-from jinja2 import Environment
-from scripts.date_formatter import DateFormatter
-from scripts.jinja2_service import Jinja2Service
+from pathlib import Path
+from typing import Any, List
+
+from format.date_formatter import DateFormatter
+from services.jinja2_service import Jinja2Service
 
 # Directorio de snippets relativo al directorio de templates
 SNIPPETS_DIR = "snippets"
