@@ -29,6 +29,7 @@
                 },
                 "bullet_point_list": {
                     "_type": "inline_list",
+                    "_prompt": "experience",
                     "values": [
                         "Implemented high-priority notifications using Android Full-Screen Intent and iOS Critical Alerts to ensure emergency messages bypassed device restrictions and reached users immediately and helped reduce exposure to hazardous environmental conditions.",
                         "Architected and implemented a Flutter monorepo workspace using Melos to support a multi-tenant SaaS platform with four mobile applications sharing a common codebase.",

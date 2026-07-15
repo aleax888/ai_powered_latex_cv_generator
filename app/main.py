@@ -15,35 +15,25 @@ DATA_DIR = PROJECT_DIR / "data"
 OUTPUT_DIR = PROJECT_DIR / "latex/sections"
 
 SECTIONS = [
-    # "personal_info",
+    "personal_info",
     "summary",
     "experience",
-    # "skills",
-    # "education",
-    # "writing",
+    "skills",
+    "education",
+    "writing",
 ]
 
 
 def process_section(section: str) -> Path:
-    raw_data = DataService.load(
+    data = DataService.load(
         DATA_DIR / f"{section}.json",
         TEMPLATE_DIR,
     )
 
-    job_offer = Path(PROMPT_DIR / "job_offer.txt").read_text(encoding="utf-8")
-
-    prompt = Jinja2Service.render(
-        template_dir=PROMPT_DIR,
-        template_file=f"{section}.prompt.md",
-        variables={"data": json.dumps(raw_data), "job_offer": job_offer},
-    )
-
-    data = AIService.optimize(prompt)
-
     Jinja2Service.render_and_save(
         template_dir=TEMPLATE_DIR,
         template_file=f"{section}.template.tex",
-        variables=json.loads(data),
+        variables=data,
         output_dir=OUTPUT_DIR,
         output_file=f"{section}.tex",
     )

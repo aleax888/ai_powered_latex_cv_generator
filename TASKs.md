@@ -11,6 +11,7 @@
 * escribir .env
 * Implementar debug
 * Implementar historial de builds
+* ai_service en realidad es un ollama_service, es necesario renombrarlo y crear un ai_service dando paso a poder cambiar el proveedor de ia
 
 ## DONE
 * Ajustar spacing.

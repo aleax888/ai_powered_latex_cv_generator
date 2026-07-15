@@ -4,9 +4,15 @@ from pathlib import Path
 from typing import Any, List
 
 from format.date_formatter import DateFormatter
+from services.ai_service import AIService
 from services.jinja2_service import Jinja2Service
 
 # Directorio de snippets relativo al directorio de templates
+APP_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = APP_DIR.parent.parent
+
+TEMPLATE_DIR = PROJECT_DIR / "templates"
+PROMPT_DIR = PROJECT_DIR / "prompts"
 SNIPPETS_DIR = "snippets"
 
 
@@ -25,6 +31,18 @@ class DataService:
     @staticmethod
     def _resolve(field: Any, template_dir: Path) -> Any:
         """Despacha la resolución según el _type del campo."""
+
+        prompt_name = field.get("_prompt") if isinstance(field, dict) else None
+        if prompt_name:
+            job_offer = Path(PROMPT_DIR / "job_offer.txt").read_text(encoding="utf-8")
+
+            prompt = Jinja2Service.render(
+                template_dir=PROMPT_DIR,
+                template_file=f"{prompt_name}.prompt.md",
+                variables={"data": json.dumps(field), "job_offer": job_offer},
+            )
+
+            field = json.loads(AIService.optimize(prompt))
 
         handlers = {
             "raw": DataService._resolve_raw,
@@ -48,7 +66,8 @@ class DataService:
 
     @staticmethod
     def _resolve_raw(field: any, _: Path) -> str:
-        return field
+        result = field.get("value") if isinstance(field, dict) else field
+        return result if result else ""
 
     @staticmethod
     def _resolve_time_range(field: dict, _: Path) -> str:
