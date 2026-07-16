@@ -26,12 +26,12 @@ class AIService:
             ],
             think="high",
             format="json",
-            # options={
-            #     "temperature": 0.5,
-            #     "top_p": 0.9,
-            #     "top_k": 40,
-            #     "repeat_penalty": 1.1,
-            #     "num_ctx": 64000,
-            # },
+            options={
+                "temperature": 0.2,
+                "top_p": 0.9,
+                "top_k": 40,
+                "repeat_penalty": 1.1,
+                "num_ctx": 64000,
+            },
         )
         return response.message.content.strip()

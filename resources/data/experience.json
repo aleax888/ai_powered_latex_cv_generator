@@ -29,7 +29,7 @@
                 },
                 "bullet_point_list": {
                     "_type": "inline_list",
-                    "_prompt": "experience",
+                    "_prompt": "bullet_point_list",
                     "values": [
                         "Implemented high-priority notifications using Android Full-Screen Intent and iOS Critical Alerts to ensure emergency messages bypassed device restrictions and reached users immediately and helped reduce exposure to hazardous environmental conditions.",
                         "Architected and implemented a Flutter monorepo workspace using Melos to support a multi-tenant SaaS platform with four mobile applications sharing a common codebase.",
@@ -63,6 +63,7 @@
                 },
                 "bullet_point_list": {
                     "_type": "inline_list",
+                    "_prompt": "bullet_point_list",
                     "values": [
                         "Contributed to the development of a cross-platform CRM/ERP platform for real estate companies, supporting customer management, collections, project tracking, and operational workflows.",
                         "Developed features for Flutter applications targeting mobile, web, and desktop platforms using a shared codebase.",
@@ -95,6 +96,7 @@
                 },
                 "bullet_point_list": {
                     "_type": "inline_list",
+                    "_prompt": "bullet_point_list",
                     "values": [
                         "Developed and maintained a cross-platform ERP mobile application using Flutter and BLoC architecture for both iOS and Android platforms.",
                         "Built and integrated modules for customer management, order management, product catalog, collections, visit planning, dashboards, geolocation, and telemetry within a unified mobile platform.",
