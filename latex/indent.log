@@ -1,12 +1,12 @@
 INFO:  latexindent.pl version 4.0.1, 2026-05-04, a script to indent .tex files
        latexindent.pl lives here: C:/dev/LaTex/MikTex/scripts/latexindent/
-       Tue Jul 14 17:03:27 2026
-       Filename: c:/Users/aleax/Desktop/Curriculum_Vitae__Awesome_CV_/automatization/templates/__latexindent_temp_personal_info.template.tex
+       Wed Jul 15 19:07:36 2026
+       Filename: c:/Users/aleax/Desktop/Curriculum_Vitae__Awesome_CV_/resources/templates/__latexindent_temp_personal_info.template.tex
 INFO:  Processing switches:
        -y|--yaml: YAML settings specified via command line
        -c|--cruft: cruft directory
-INFO:  Directory for backup files and log file c:\Users\aleax\Desktop\Curriculum_Vitae__Awesome_CV_\indent.log:
-       c:\Users\aleax\Desktop\Curriculum_Vitae__Awesome_CV_\
+INFO:  Directory for backup files and log file c:\Users\aleax\Desktop\Curriculum_Vitae__Awesome_CV_\latex\indent.log:
+       c:\Users\aleax\Desktop\Curriculum_Vitae__Awesome_CV_\latex\
 INFO:  Perl modules are being loaded from the following directories:
        C:/dev/LaTex/strawberry_perl/perl/lib/FindBin.pm
        C:/dev/LaTex/strawberry_perl/perl/vendor/lib/YAML/Tiny.pm

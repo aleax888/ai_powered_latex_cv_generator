@@ -19,10 +19,10 @@ class Config:
 
     def __post_init__(self):
         # Directories
-        object.__setattr__(self, "template_dir", self.project_dir / os.getenv("TEMPLATE_DIR", "templates"))
-        object.__setattr__(self, "snippets_dir", self.project_dir / os.getenv("SNIPPETS_DIR", "snippets"))
-        object.__setattr__(self, "prompt_dir", self.project_dir / os.getenv("PROMPT_DIR", "prompts"))
-        object.__setattr__(self, "data_dir", self.project_dir / os.getenv("DATA_DIR", "data"))
+        object.__setattr__(self, "template_dir", self.project_dir / os.getenv("TEMPLATE_DIR", "resources/templates"))
+        object.__setattr__(self, "snippets_dir", self.project_dir / os.getenv("SNIPPETS_DIR", "resources/snippets"))
+        object.__setattr__(self, "prompt_dir", self.project_dir / os.getenv("PROMPT_DIR", "resources/prompts"))
+        object.__setattr__(self, "data_dir", self.project_dir / os.getenv("DATA_DIR", "resources/data"))
         object.__setattr__(self, "output_dir", self.project_dir / os.getenv("OUTPUT_DIR", "latex/sections"))
         # Ollama
         object.__setattr__(self, "ollama_model", os.getenv("OLLAMA_MODEL", "gemma4"))
