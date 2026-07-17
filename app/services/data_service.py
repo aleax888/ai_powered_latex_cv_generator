@@ -1,9 +1,9 @@
 import json
-
 from pathlib import Path
-from typing import Any, List
+from typing import Any, Callable, List
 
 from config import config
+from errors.error_boundary import DataResolutionError, error_boundary
 from format.date_formatter import DateFormatter
 from services.ai_service import AIService
 from services.jinja2_service import Jinja2Service
@@ -15,29 +15,56 @@ class DataService:
     @staticmethod
     def load(json_file: Path, template_dir: Path) -> dict:
         """Carga el JSON y resuelve todos sus campos."""
-        data = json.loads(json_file.read_text(encoding="utf-8"))
+        data = DataService._read_json(json_file)
         return {
-            key: DataService._resolve(value, template_dir)
+            key: DataService._resolve_field(key, value, template_dir)
             for key, value in data.items()
         }
+
+    # --- Puntos centrales de manejo de errores ---
+
+    @staticmethod
+    def _read_json(json_file: Path) -> dict:
+        """Lee y parsea el archivo, controlando errores de IO y de formato."""
+        with error_boundary(
+            f"No se pudo leer o parsear '{json_file}'",
+            raise_as=DataResolutionError,
+            catch=(OSError, UnicodeDecodeError, json.JSONDecodeError),
+        ):
+            data = json.loads(json_file.read_text(encoding="utf-8"))
+
+        if not isinstance(data, dict):
+            raise DataResolutionError(
+                f"'{json_file}' debe contener un objeto JSON en la raíz "
+                f"(se obtuvo {type(data).__name__})"
+            )
+        return data
+
+    @staticmethod
+    def _resolve_field(key: str, value: Any, template_dir: Path) -> Any:
+        """Resuelve un campo de nivel superior, controlando cualquier error interno.
+
+        Aquí se atrapa cualquier excepción producida al resolver el campo
+        (KeyError por datos faltantes, errores de Jinja2, de fechas, del
+        AIService, JSON inválido devuelto por la IA, etc.), sin necesidad de
+        un try/except en cada handler individual.
+        """
+        with error_boundary(
+            f"Error al resolver el campo '{key}'",
+            raise_as=DataResolutionError,
+        ):
+            return DataService._resolve(value, template_dir)
+
+    # --- Resolución recursiva (sin try/except propio: todo sube al boundary) ---
 
     @staticmethod
     def _resolve(field: Any, template_dir: Path) -> Any:
         """Despacha la resolución según el _type del campo."""
-
         prompt_name = field.get("_prompt") if isinstance(field, dict) else None
         if prompt_name:
-            job_offer = Path(config.prompt_dir / "job_offer.txt").read_text(encoding="utf-8")
+            field = DataService._resolve_prompt(field, prompt_name)
 
-            prompt = Jinja2Service.render(
-                template_dir=config.prompt_dir,
-                template_file=f"{prompt_name}.prompt.md",
-                variables={"data": json.dumps(field), "job_offer": job_offer},
-            )
-
-            field = json.loads(AIService.optimize(prompt))
-
-        handlers = {
+        handlers: dict[str, Callable[[Any, Path], Any]] = {
             "raw": DataService._resolve_raw,
             "time_range": DataService._resolve_time_range,
             "date": DataService._resolve_date,
@@ -55,10 +82,21 @@ class DataService:
 
         return handler(field, template_dir)
 
+    @staticmethod
+    def _resolve_prompt(field: dict, prompt_name: str) -> dict:
+        """Optimiza un campo vía IA y parsea el JSON resultante."""
+        job_offer = Path(config.job_offer_path).read_text(encoding="utf-8")
+        prompt = Jinja2Service.render(
+            template_dir=config.prompt_dir,
+            template_file=f"{prompt_name}.prompt.md",
+            variables={"data": json.dumps(field), "job_offer": job_offer},
+        )
+        return json.loads(AIService.optimize(prompt))
+
     # --- Handlers por tipo ---
 
     @staticmethod
-    def _resolve_raw(field: any, _: Path) -> str:
+    def _resolve_raw(field: Any, _: Path) -> str:
         result = field.get("value") if isinstance(field, dict) else field
         return result if result else ""
 
@@ -90,12 +128,12 @@ class DataService:
         return [template.format(value=value) for value in values]
 
     @staticmethod
-    def _resolve_joined_list(field: dict, _: Path) -> str:
+    def _resolve_joined_list(field: dict, template_dir: Path) -> str:
         """Une una lista de valores con un separador configurable."""
         resolve = field.get("resolve", False)
         separator = field.get("separator", " • ")
         values = (
-            [DataService._resolve(v, _) for v in field.get("values", [])]
+            [DataService._resolve(v, template_dir) for v in field.get("values", [])]
             if resolve
             else field.get("values", [])
         )
@@ -105,14 +143,11 @@ class DataService:
     def _resolve_snippet_list(field: dict, template_dir: Path) -> List[str]:
         """Renderiza cada item con su snippet y concatena los resultados."""
         rendered = []
-
         for item in field["items"]:
-            # Resuelve recursivamente los campos anidados del item
             variables = {
                 k: DataService._resolve(v, template_dir) for k, v in item.items()
             }
             rendered.append(
                 Jinja2Service.render(config.snippets_dir, field["_snippet"], variables)
             )
-
         return rendered

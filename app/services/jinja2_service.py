@@ -1,5 +1,8 @@
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
+
+from errors.error_boundary import TemplateRenderError, TemplateSaveError, error_boundary
 
 
 class Jinja2Service:
@@ -28,15 +31,24 @@ class Jinja2Service:
     @classmethod
     def render(cls, template_dir: Path, template_file: str, variables: dict) -> str:
         """Renderiza una plantilla con las variables proporcionadas."""
-        env = cls._get_env(template_dir)
-        return env.get_template(template_file).render(**variables)
+        with error_boundary(
+            f"No se pudo renderizar '{template_file}' (dir: '{template_dir}')",
+            raise_as=TemplateRenderError,
+        ):
+            env = cls._get_env(template_dir)
+            return env.get_template(template_file).render(**variables)
 
     @staticmethod
     def save(content: str, output_dir: Path, output_file: str) -> Path:
         """Guarda el contenido renderizado; crea el directorio si no existe."""
-        output_dir.mkdir(parents=True, exist_ok=True)
         output_path = output_dir / output_file
-        output_path.write_text(content, encoding="utf-8")
+        with error_boundary(
+            f"No se pudo guardar el archivo '{output_path}'",
+            raise_as=TemplateSaveError,
+            catch=(OSError,),
+        ):
+            output_dir.mkdir(parents=True, exist_ok=True)
+            output_path.write_text(content, encoding="utf-8")
         return output_path
 
     @classmethod
