@@ -2,7 +2,9 @@ import os
 
 from dataclasses import dataclass
 from pathlib import Path
+
 from dotenv import load_dotenv
+
 
 # Directorios base
 APP_DIR = Path(__file__).resolve().parent
@@ -18,17 +20,29 @@ class Config:
     project_dir: Path = PROJECT_DIR
 
     def __post_init__(self):
-        # Directories
-        object.__setattr__(self, "template_dir", self.project_dir / os.getenv("TEMPLATE_DIR", "resources/templates"))
-        object.__setattr__(self, "snippets_dir", self.project_dir / os.getenv("SNIPPETS_DIR", "resources/snippets"))
-        object.__setattr__(self, "prompt_dir", self.project_dir / os.getenv("PROMPT_DIR", "resources/prompts"))
-        object.__setattr__(self, "data_dir", self.project_dir / os.getenv("DATA_DIR", "resources/data"))
-        object.__setattr__(self, "output_dir", self.project_dir / os.getenv("OUTPUT_DIR", "latex/sections"))
-        object.__setattr__(self, "job_offer_path", self.project_dir / os.getenv("JOB_OFFER_PATH", "resources/job_offer.txt"))
-        object.__setattr__(self, "build_history_dir", self.project_dir / os.getenv("BUILD_HISTORY_DIR", "resources/build_history"))
-        # Ollama
-        object.__setattr__(self, "ollama_model", os.getenv("OLLAMA_MODEL", "gemma4"))
-        object.__setattr__(self, "ollama_host", os.getenv("OLLAMA_HOST", "http://localhost:11434"))
+        object.__setattr__(self, "template_dir", self._resolve_path("TEMPLATE_DIR", "resources/templates"))
+        object.__setattr__(self, "snippets_dir", self._resolve_path("SNIPPETS_DIR", "resources/snippets"))
+        object.__setattr__(self, "prompt_dir", self._resolve_path("PROMPT_DIR", "resources/prompts"))
+        object.__setattr__(self, "data_dir", self._resolve_path("DATA_DIR", "resources/data"))
+        object.__setattr__(self, "output_dir", self._resolve_path("OUTPUT_DIR", "latex/sections"))
+        object.__setattr__(self, "job_offer_path", self._resolve_path("JOB_OFFER_PATH", "resources/job_offer.txt"))
+        object.__setattr__(self, "build_history_dir", self._resolve_path("BUILD_HISTORY_DIR", "resources/build_history"))
+        object.__setattr__(self, "ollama_model", self._read_env("OLLAMA_MODEL", "gemma4"))
+        object.__setattr__(self, "ollama_host", self._read_env("OLLAMA_HOST", "http://localhost:11434"))
+
+    def _resolve_path(self, env_name: str, default: str) -> Path:
+        raw_value = self._read_env(env_name, default)
+        path = Path(raw_value)
+        if not path.is_absolute():
+            path = self.project_dir / path
+        return path
+
+    @staticmethod
+    def _read_env(env_name: str, default: str) -> str:
+        value = os.getenv(env_name)
+        if value is None or not value.strip():
+            return default
+        return value
 
 
 config = Config()

@@ -2,7 +2,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
-from errors.error_boundary import TemplateRenderError, TemplateSaveError, error_boundary
+from errors.error_boundary import ErrorBoundary
 
 
 class Jinja2Service:
@@ -29,27 +29,22 @@ class Jinja2Service:
         return cls._env
 
     @classmethod
-    def render(cls, template_dir: Path, template_file: str, variables: dict) -> str:
+    def render(cls, template_dir: Path, template_file: str, variables: dict) -> str | None:
         """Renderiza una plantilla con las variables proporcionadas."""
-        with error_boundary(
-            f"No se pudo renderizar '{template_file}' (dir: '{template_dir}')",
-            raise_as=TemplateRenderError,
-        ):
+        with ErrorBoundary(f"No se pudo renderizar '{template_file}' (dir: '{template_dir}')"):
             env = cls._get_env(template_dir)
             return env.get_template(template_file).render(**variables)
+        return None
 
     @staticmethod
-    def save(content: str, output_dir: Path, output_file: str) -> Path:
+    def save(content: str, output_dir: Path, output_file: str) -> Path | None:
         """Guarda el contenido renderizado; crea el directorio si no existe."""
         output_path = output_dir / output_file
-        with error_boundary(
-            f"No se pudo guardar el archivo '{output_path}'",
-            raise_as=TemplateSaveError,
-            catch=(OSError,),
-        ):
+        with ErrorBoundary(f"No se pudo guardar el archivo '{output_path}'"):
             output_dir.mkdir(parents=True, exist_ok=True)
             output_path.write_text(content, encoding="utf-8")
-        return output_path
+            return output_path
+        return None
 
     @classmethod
     def render_and_save(
@@ -59,7 +54,9 @@ class Jinja2Service:
         variables: dict,
         output_dir: Path,
         output_file: str,
-    ) -> Path:
+    ) -> Path | None:
         """Renderiza y guarda en un solo paso — método principal del pipeline."""
         content = cls.render(template_dir, template_file, variables)
+        if content is None:
+            return None
         return cls.save(content, output_dir, output_file)
