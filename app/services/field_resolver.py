@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from config import config
+from services.data_validator import DataValidator
 from format.date_formatter import DateFormatter
 from services.ai_service import AIService
 from services.jinja2_service import Jinja2Service
@@ -15,9 +16,9 @@ class FieldResolver:
 
     @classmethod
     def resolve(cls, field: Any, template_dir: Path) -> Any:
-        prompt_name = field.get("_prompt") if isinstance(field, dict) else None
-        if prompt_name:
-            field = cls._resolve_prompt(field, prompt_name)
+        # prompt_name = field.get("_prompt") if isinstance(field, dict) else None
+        # if prompt_name:
+        #     field = cls._resolve_prompt(field, prompt_name)
 
         handlers: dict[str, Callable[[Any, Path], Any]] = {
             "raw": cls._resolve_raw,
@@ -29,12 +30,10 @@ class FieldResolver:
             "snippet_list": cls._resolve_snippet_list,
         }
 
-        handler = (
-            handlers.get(field.get("_type"), cls._resolve_raw)
-            if isinstance(field, dict)
-            else cls._resolve_raw
-        )
+        if not isinstance(field, dict):
+            return cls._resolve_raw(field, template_dir)
 
+        handler = handlers.get(field.get("_type"), cls._resolve_raw)
         return handler(field, template_dir)
 
     @staticmethod
@@ -54,19 +53,29 @@ class FieldResolver:
 
     @staticmethod
     def _resolve_time_range(field: dict, _: Path) -> str:
+        if not DataValidator.validate_time_range(field):
+            return ""
         template = field.get("template", " - ")
         return (
             DateFormatter.month_year(field["begin"])
             + template
-            + (DateFormatter.month_year(field["end"]) if field["end"] else "Present")
+            + (
+                "Present"
+                if field.get("end") is None
+                else DateFormatter.month_year(field["end"])
+            )
         )
 
     @staticmethod
     def _resolve_date(field: dict, _: Path) -> str:
+        if not DataValidator.validate_date(field):
+            return ""
         return DateFormatter.long_date(field["date"])
 
     @staticmethod
     def _resolve_hyperlink(field: dict, _: Path) -> str:
+        if not DataValidator.validate_hyperlink(field):
+            return ""
         return f"\\href{{{field['url']}}}{{{field['text']}}}"
 
     @staticmethod
@@ -88,8 +97,10 @@ class FieldResolver:
 
     @classmethod
     def _resolve_snippet_list(cls, field: dict, template_dir: Path) -> list[str]:
+        if not DataValidator.validate_snippet_list(field):
+            return []
         rendered = []
-        for item in field["items"]:
+        for item in field.get("items", []):
             variables = {k: cls.resolve(v, template_dir) for k, v in item.items()}
             rendered.append(
                 Jinja2Service.render(config.snippets_dir, field["_snippet"], variables)

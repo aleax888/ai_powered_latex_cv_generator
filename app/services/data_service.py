@@ -29,4 +29,4 @@ class DataService:
         data = None
         with ErrorBoundary(f"No se pudo leer o parsear '{json_file}'"):
             data = json.loads(json_file.read_text(encoding="utf-8"))
-        return DataValidator.validate_json_object(data, json_file)
+        return data if DataValidator.validate_json_object(data, json_file) else None
