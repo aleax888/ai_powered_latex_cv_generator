@@ -39,8 +39,8 @@ The goal of this project is to provide a reproducible and privacy-friendly workf
 
 #### 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/aleax888/ai_powered_latex_cv_generator
+cd ai_powered_latex_cv_generator
 ```
 
 #### 2. Create and activate a virtual environment:
