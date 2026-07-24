@@ -10,6 +10,8 @@ The project separates content from presentation, allowing you to define your CV 
 
 The goal of this project is to provide a reproducible and privacy-friendly workflow for generating and maintaining professional CVs, combining the flexibility of structured data, the quality of LaTeX-based document generation, and the capabilities of local AI.
 
+![CV Preview](sample.png)
+
 ## Features
 * Generate professional CVs from structured JSON data.
 * Use LaTeX for consistent and customizable document formatting.
@@ -189,6 +191,7 @@ flowchart LR
 - [x] Latex generation
 - [x] AI enhancement
 - [ ] Build history
+- [ ] Testing
 
 
 ## Documentation
@@ -196,3 +199,9 @@ flowchart LR
 - [How to use a custom LaTeX project?](docs/guides/how_to_use_custom_latex_project.md)
 - [How to create a new template or snippet?](docs/guides/how_to_create_a_new_template_or_snippet.md)
 - [How to write data?](docs/guides/how_to_write_data.md)
+
+## Acknowledgements
+
+This project was inspired by and built upon the excellent work of [Awesome-CV](https://github.com/posquit0/Awesome-CV).
+
+Special thanks to the authors and contributors of Awesome-CV for providing an outstanding LaTeX template for creating professional CVs.

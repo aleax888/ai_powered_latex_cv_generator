@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 from errors.error_boundary import ErrorBoundary
-from app.validations.data_validator import DataValidator
+from validations.data_validator import DataValidator
 from services.field_resolver import FieldResolver
 
 

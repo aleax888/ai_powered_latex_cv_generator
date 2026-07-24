@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from config import config
-from app.validations.data_validator import DataValidator
+from validations.data_validator import DataValidator
 from format.date_formatter import DateFormatter
 from services.ai_service import AIService
 from services.jinja2_service import Jinja2Service
