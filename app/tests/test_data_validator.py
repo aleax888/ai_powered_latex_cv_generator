@@ -5,7 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app"))
 
 from errors.error_boundary import DataResolutionError
-from services.data_validator import DataValidator
+from validations.data_validator import DataValidator
 
 
 class DataValidatorTest(unittest.TestCase):
