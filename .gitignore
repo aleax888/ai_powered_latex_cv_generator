@@ -5,5 +5,6 @@ cv.out
 cv.pdf
 cv.synctex.gz
 profile.png
-data/*.json
 TASKs.md
+resources/data/*.json
+latex/sections/*.tex
