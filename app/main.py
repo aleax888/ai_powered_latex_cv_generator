@@ -1,7 +1,7 @@
 import time
 
 from debug.debug_log import DebugLog
-from services.pipeline import BuildPipeline
+from app.pipeline import BuildPipeline
 
 SECTIONS = [
     "personal_info",

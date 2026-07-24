@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from config import config
-from services.data_validator import DataValidator
+from app.validations.data_validator import DataValidator
 from format.date_formatter import DateFormatter
 from services.ai_service import AIService
 from services.jinja2_service import Jinja2Service
@@ -16,9 +16,9 @@ class FieldResolver:
 
     @classmethod
     def resolve(cls, field: Any, template_dir: Path) -> Any:
-        # prompt_name = field.get("_prompt") if isinstance(field, dict) else None
-        # if prompt_name:
-        #     field = cls._resolve_prompt(field, prompt_name)
+        prompt_name = field.get("_prompt") if isinstance(field, dict) else None
+        if prompt_name:
+            field = cls._resolve_prompt(field, prompt_name)
 
         handlers: dict[str, Callable[[Any, Path], Any]] = {
             "raw": cls._resolve_raw,

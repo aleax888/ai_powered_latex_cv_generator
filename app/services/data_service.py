@@ -1,9 +1,8 @@
 import json
 from pathlib import Path
-from typing import Any
 
 from errors.error_boundary import ErrorBoundary
-from services.data_validator import DataValidator
+from app.validations.data_validator import DataValidator
 from services.field_resolver import FieldResolver
 
 
