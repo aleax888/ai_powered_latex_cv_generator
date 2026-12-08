@@ -186,14 +186,6 @@ flowchart LR
     C --> D[Output<br>Generated CV PDF]
 ```
 
-## Roadmap
-
-- [x] Latex generation
-- [x] AI enhancement
-- [ ] Build history
-- [ ] Testing
-
-
 ## Documentation
 
 - [How to use a custom LaTeX project?](docs/guides/how_to_use_custom_latex_project.md)

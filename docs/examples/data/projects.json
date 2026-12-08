@@ -1,0 +1,34 @@
+{
+    "projects_list": {
+        "_type": "snippet_list",
+        "_snippet": "project_entry.snippet.tex",
+        "items": [
+            {
+                "name": "AI-Powered LaTeX CV Generator",
+                "tech_stack": {
+                    "_type": "joined_list",
+                    "values": ["Python", "Jinja2", "LaTeX"]
+                },
+                "short_description": "JSON-driven CV generator built with Python and LaTeX.",
+                "description": "A CV generator that renders structured JSON data into customizable LaTeX sections.",
+                "time_range": {
+                    "_type": "time_range",
+                    "begin": "2025-01-15",
+                    "end": null
+                },
+                "post_list": {
+                    "_type": "joined_list",
+                    "separator": " | ",
+                    "values": [
+                        {
+                            "_type": "hyperlink",
+                            "url": "https://github.com/example/project",
+                            "text": "GitHub"
+                        }
+                    ],
+                    "resolve": true
+                }
+            }
+        ]
+    }
+}

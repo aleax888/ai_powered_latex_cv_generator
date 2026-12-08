@@ -7,6 +7,7 @@ SECTIONS = [
     "personal_info",
     "summary",
     "experience",
+    "projects",
     "skills",
     "education",
     "writing",

@@ -17,6 +17,48 @@ The following field types are supported.
 | `snippet_list` | Renders multiple items using a reusable LaTeX snippet |
 | `_prompt` | Optionally uses the local AI model to rewrite a field |
 
+## Projects
+
+Project entries use `projects_list` and the `project_entry.snippet.tex` snippet. Each entry supports a project name, technology stack, short description, description, time range, and a list of related posts or links. Fields can use the standard resolvers, such as `joined_list`, `time_range`, and `hyperlink`.
+
+```json
+{
+    "projects_list": {
+        "_type": "snippet_list",
+        "_snippet": "project_entry.snippet.tex",
+        "items": [
+            {
+                "name": "Project name",
+                "tech_stack": {
+                    "_type": "joined_list",
+                    "values": ["Python", "Jinja2"]
+                },
+                "description": "A short project description.",
+                "short_description": "A concise summary of the project.",
+                "time_range": {
+                    "_type": "time_range",
+                    "begin": "2025-01-15",
+                    "end": null
+                },
+                "post_list": {
+                    "_type": "joined_list",
+                    "resolve": true,
+                    "values": [
+                        {
+                            "_type": "hyperlink",
+                            "url": "https://example.com/project",
+                            "text": "Project page"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}
+```
+
+The generated section is `projects.tex`; include it in `latex/cv.tex` to render it in the CV.
+
 
 ## `raw`
 

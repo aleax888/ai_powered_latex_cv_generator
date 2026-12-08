@@ -1,19 +1,15 @@
-🛒 WE ARE HIRING – REMOTE PRINCIPAL MOBILE ENGINEER (UNITED STATES)
+💻 ¡Buscamos docentes en Latinoamérica!
 
-📍 Location: Remote – United States
-🏢 Work Type: Full-time Remote
-💰 Salary: $220,000 – $340,000 annually + Bonus + Equity
+En Crack The Code creemos que la educación abre oportunidades y que compartir conocimientos puede transformar el futuro de miles de estudiantes.
+Por eso, buscamos docentes que quieran sumarse a nuestro equipo y enseñar habilidades digitales a estudiantes de los últimos grados de colegio.
 
-We are seeking a Principal Mobile Engineer to lead the architecture and development of enterprise mobile applications, mentor engineering teams, and deliver exceptional cross-platform mobile experiences.
+¿Qué conocimientos buscamos?
+Desarrollo web.
+Análisis de datos.
+Inteligencia artificial.
+Excel.
 
-✅ Fully Remote Opportunity
-✅ Competitive Salary Package
-✅ Equity Opportunities
-✅ Professional Development Support
-✅ Career Advancement Opportunities
+📍 Modalidad: 100 % remota, desde Latinoamérica.
+🕐 Disponibilidad: de 6:30 a. m. a 2:00 p. m. (hora de Colombia y Perú).
 
-Requirements:
-• 10+ years of mobile application development experience
-• Expertise in Swift, Kotlin, Flutter, React Native, mobile architecture, REST APIs, and cloud services
-• Experience building enterprise-grade iOS and Android applications
-• Strong leadership and software architecture skills
+Si te apasiona enseñar y quieres llevar tus conocimientos a nuevos espacios de aprendizaje, ¡esta oportunidad es para ti!
