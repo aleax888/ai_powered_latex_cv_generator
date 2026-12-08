@@ -10,6 +10,23 @@ class Jinja2Service:
 
     _env: Environment | None = None
 
+    @staticmethod
+    def _latex_escape(value: object) -> str:
+        replacements = {
+            "\\": r"\textbackslash{}",
+            "&": r"\&",
+            "%": r"\%",
+            "$": r"\$",
+            "#": r"\#",
+            "_": r"\_",
+            "{": r"\{",
+            "}": r"\}",
+            "~": r"\textasciitilde{}",
+            "^": r"\textasciicircum{}",
+        }
+        text = "" if value is None else str(value)
+        return "".join(replacements.get(char, char) for char in text)
+
     @classmethod
     def _get_env(cls, template_dir: Path) -> Environment:
         """Crea o reutiliza el entorno según el directorio de plantillas."""
@@ -26,6 +43,7 @@ class Jinja2Service:
                 comment_start_string="<##",
                 comment_end_string="##>",
             )
+            cls._env.filters["latex_escape"] = cls._latex_escape
         return cls._env
 
     @classmethod

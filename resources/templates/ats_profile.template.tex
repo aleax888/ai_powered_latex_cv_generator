@@ -1,0 +1,13 @@
+% The zero-height box keeps the PDF text without adding a paragraph to the layout.
+\par
+\nointerlineskip
+\vbox to 0pt{%
+  \hsize=\textwidth
+  \parindent=0pt
+  \parskip=0pt
+  \color{white}\fontsize{9pt}{9pt}\selectfont
+  << ats_keywords | latex_escape >>
+  \par
+  \vss
+}
+\nointerlineskip

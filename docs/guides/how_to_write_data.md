@@ -285,3 +285,11 @@ The `_prompt` value corresponds to a prompt file located in the configured promp
 The prompt receives the field data and the job offer as context. The local Ollama model then rewrites the content according to the prompt.
 
 This feature is optional. If _prompt is not specified, the field is processed normally according to its _type.
+
+## ATS Keyword Layer
+
+The optional `ats_profile` section generates job-specific search terms from a candidate evidence base and the configured job offer. The template places the white text in a zero-height vertical box, so it remains in the PDF text layer without adding a line or paragraph to the visible layout. It can still be exposed when someone selects or inspects the PDF text.
+
+Keep `verified_skills`, `verified_experience`, and `verified_education` limited to information supported by the candidate's actual CV data. The `ats_keywords` prompt may use exact spelling and capitalization from the job offer when it matches that evidence; it must not add unsupported versions, credentials, or skills.
+
+Configure the section in `resources/data/ats_profile.json` using the structure in [`docs/examples/data/ats_profile.json`](../examples/data/ats_profile.json). The pipeline renders it through `resources/templates/ats_profile.template.tex` and includes it from `latex/cv.tex`.

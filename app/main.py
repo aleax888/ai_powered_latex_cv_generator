@@ -4,13 +4,14 @@ from debug.debug_log import DebugLog
 from pipeline import BuildPipeline
 
 SECTIONS = [
-    "personal_info",
+    # "personal_info",
     "summary",
-    "experience",
-    "projects",
-    "skills",
-    "education",
-    "writing",
+    # "experience",
+    # "projects",
+    # "skills",
+    # "education",
+    # "writing",
+    # "ats_profile",
 ]
 
 

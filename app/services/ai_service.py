@@ -26,7 +26,7 @@ class AIService:
                         "content": prompt,
                     }
                 ],
-                think="low",
+                think="high",
                 format="json",
                 options={
                     "temperature": 0.2,

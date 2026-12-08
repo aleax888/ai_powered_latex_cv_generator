@@ -1,0 +1,18 @@
+{
+    "ats_keywords": {
+        "_prompt": "ats_keywords",
+        "value": {
+            "verified_skills": [
+                "Python",
+                "JavaScript",
+                "FastAPI",
+                "PostgreSQL"
+            ],
+            "verified_experience": [
+                "Full-Stack Software Engineer",
+                "Built backend services with FastAPI and PostgreSQL"
+            ],
+            "verified_education": []
+        }
+    }
+}

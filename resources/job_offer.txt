@@ -1,15 +1,38 @@
-💻 ¡Buscamos docentes en Latinoamérica!
+Trainee - Agentic Software Engineer
+The Ravn Nerdery Program
 
-En Crack The Code creemos que la educación abre oportunidades y que compartir conocimientos puede transformar el futuro de miles de estudiantes.
-Por eso, buscamos docentes que quieran sumarse a nuestro equipo y enseñar habilidades digitales a estudiantes de los últimos grados de colegio.
+Ravn is a digital product development agency that partners with companies to build exceptional software. We specialize in building and designing world-class mobile and web applications and are looking for exceptional engineers to join our company.
 
-¿Qué conocimientos buscamos?
-Desarrollo web.
-Análisis de datos.
-Inteligencia artificial.
-Excel.
+At Ravn, we do quality work at lightning speed. The only way to consistently meet requirements with a high degree of confidence is to hire people who share a passion for technology and are focused on building software the right way. We deliver digital solutions - done right, on time, every time.
 
-📍 Modalidad: 100 % remota, desde Latinoamérica.
-🕐 Disponibilidad: de 6:30 a. m. a 2:00 p. m. (hora de Colombia y Perú).
+As a Agentic Software Engineer - Trainee, you will participate in a rigorous 6 month program we like to call the "Nerdery". Yes, you will be a Nerd and you will absolutely love it 🤓. The Nerdery is a hands on, mentor-guided program that pairs ambitious Juniors with the top experienced mentors. You will be an active learner and will leverage mentorship as you develop your skills in preparation for project and client work. A core part of this program is learning to work effectively with AI-assisted development tools and workflows, preparing you for how modern software is built today. You will get paid for your time as a Nerd.
 
-Si te apasiona enseñar y quieres llevar tus conocimientos a nuevos espacios de aprendizaje, ¡esta oportunidad es para ti!
+Minimum Requirements
+
+Required daily office attendance during the training (San Salvador or Arequipa)
+
+Bachelor's degree in Computer Science, a related technical field, or equivalent practical experience
+
+Strong communicator
+
+Proficiency in at least one programming language 
+
+Strong understanding of consuming REST APIs
+
+Proficiency in Git
+
+Preferred Qualifications
+
+Experience working with any modern web or mobile framework
+
+Excellent written and verbal skills in English
+
+Strong knowledge of OOP concepts
+
+Basic understanding of debugging and the tools used for it
+
+Familiarity with AI-assisted development tools (e.g., Cursor, GitHub Copilot, Claude Code, or similar)
+
+Knowledge of unit testing is a plus
+
+Familiarity with CI/CD tools is a plus
