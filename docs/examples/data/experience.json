@@ -27,7 +27,7 @@
                 },
                 "bullet_point_list": {
                     "_type": "inline_list",
-                    "_prompt": "experience",
+                    "_selection_prompt": "select_relevant_bullet_points",
                     "values": [
                         "AWESOME RESPONSIBILITIES.",
                         "AWESOME CONTRIBUTIONS.",

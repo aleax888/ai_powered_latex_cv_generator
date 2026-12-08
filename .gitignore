@@ -8,3 +8,4 @@ profile.png
 resources/data/*.json
 latex/sections/*.tex
 latex/build_history/
+__pycache__/

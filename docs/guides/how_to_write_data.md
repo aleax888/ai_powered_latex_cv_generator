@@ -16,6 +16,7 @@ The following field types are supported.
 | `joined_list` | Joins multiple values into a single string |
 | `snippet_list` | Renders multiple items using a reusable LaTeX snippet |
 | `_prompt` | Optionally uses the local AI model to rewrite a field |
+| `_selection_prompt` | Optionally selects list items by index without rewriting their contents |
 
 ## Projects
 
@@ -250,15 +251,28 @@ Each variable inside the snippet is resolved using the corresponding field type 
 
 For example, a company field with _type: "hyperlink" is resolved into a LaTeX hyperlink before being rendered by the snippet.
 
+To select list entries with AI while preserving their original content, add `_selection_prompt` to a `snippet_list` or `inline_list` object. The list must use `items` or `values`. The prompt must return zero-based indexes in a `selected_indices` array. The resolver validates the indexes and returns the corresponding original entries unchanged.
+
+```json
+{
+    "experience_list": {
+        "_type": "snippet_list",
+        "_snippet": "experience_entry.snippet.tex",
+        "_selection_prompt": "select_relevant_experiences",
+        "items": []
+    }
+}
+```
+
 
 ## AI-Powered Fields
 
-Any supported field can optionally use the `_prompt` property to process its content with the local AI model.
+Any supported field can optionally use the `_prompt` property to rewrite its content with the local AI model. Use `_selection_prompt` when the model should choose list entries without changing their content.
 
 ```json
 {
     "_type": "inline_list",
-    "_prompt": "bullet_point_list",
+    "_selection_prompt": "select_relevant_bullet_points",
     "values": [
         "Developed a cross-platform application using Flutter.",
         "Implemented backend services using FastAPI."
